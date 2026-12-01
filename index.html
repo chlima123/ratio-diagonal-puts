@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratio diagonal de puts — 2 vendidas 12/26 + 1 comprada 1/27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f4ef; --card:#fffefb; --ink:#1b201d; --muted:#6d746f; --soft:#9aa09b;
+    --rule:#ddd9cf; --accent:#bf4520; --teal:#1e5f5b; --gain:#2f6b4f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  .page{width:1180px;margin:0 auto;padding:56px 48px 44px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:52px;line-height:1.06;
+    margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:italic}
+  .deck{font-size:15.5px;line-height:1.55;color:#414744;max-width:770px;margin:0}
+  .deck b{font-weight:600;color:var(--ink)}
+  .headline-rule{height:1px;background:var(--rule);margin:34px 0 30px}
+  h2{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;margin:0 0 4px}
+  .h2sub{font-family:"Instrument Serif",Georgia,serif;font-size:23px;margin:0 0 20px}
+  section{margin-bottom:34px}
+  .panel{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:26px 26px 20px}
+  .svgwrap{overflow-x:auto}
+  svg{display:block}
+  text.ax{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--soft)}
+  text.lbl{font-family:Inter,sans-serif;font-size:13.5px;font-weight:600;fill:var(--ink)}
+  text.mono{font-family:"IBM Plex Mono",monospace;font-size:12px;fill:var(--muted)}
+  text.anot{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:15px;fill:var(--muted)}
+  .legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);
+    font-size:12.5px;color:var(--muted)}
+  .legend i{display:inline-block;width:26px;height:0;border-top-width:2.5px;border-top-style:solid;
+    vertical-align:middle;margin-right:8px}
+  .cards{display:grid;grid-template-columns:1.15fr 1fr .95fr;gap:18px}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:22px 22px 20px}
+  .card h3{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;margin:0 0 14px}
+  .card p{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#3b413d}
+  .card p:last-child{margin-bottom:0}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dotted var(--rule);font-size:13px}
+  .kv:last-child{border-bottom:none}
+  .kv span:first-child{color:var(--muted)}
+  .kv span:last-child{font-family:"IBM Plex Mono",monospace;font-weight:500}
+  .neg{color:var(--accent)} .pos{color:var(--gain)}
+  .foot{border-top:1px solid var(--rule);margin-top:6px;padding-top:18px;font-size:11.5px;line-height:1.65;color:var(--soft)}
+  .foot b{color:var(--muted);font-weight:500}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="eyebrow">Opções · risco e payoff · exemplo ilustrativo</p>
+  <h1>Ratio diagonal de puts:<br><em>2 vendidas curtas, 1 comprada longa</em></h1>
+  <p class="deck">Venda de <b>2 puts ATM com vencimento 18/12/2026</b> e compra de <b>1 put ATM com vencimento 15/01/2027</b>,
+  ambas no mesmo strike. O crédito das duas curtas paga a prima da longa; o que sobra é <b>uma put vendida líquida</b> —
+  daí o risco de cauda. Números de exemplo: ativo e strike em 100,00.</p>
+
+  <div class="headline-rule"></div>
+
+  <section class="panel">
+    <h2>01 · Estrutura no tempo</h2>
+    <p class="h2sub">A perna curta morre em 17 dias; a longa segue por mais 28.</p>
+    <div class="svgwrap">
+    <svg viewBox="0 0 1080 300" width="1080" height="300" role="img" aria-labelledby="est-t est-d">
+      <title id="est-t">Estrutura temporal do ratio diagonal de puts</title>
+      <desc id="est-d">Duas puts ATM vendidas com vencimento em 18/12/2026 e uma put ATM comprada com vencimento em 15/01/2027.</desc>
+
+      <line x1="466" y1="44" x2="466" y2="256" stroke="#bf4520" stroke-width="1" stroke-dasharray="4,4" opacity=".5"/>
+
+      <text x="186" y="96" text-anchor="end" class="lbl">Venda 2×</text>
+      <text x="186" y="114" text-anchor="end" class="mono">PUT ATM · 12/26</text>
+      <rect x="200" y="80" width="266" height="40" rx="4" fill="#bf4520"/>
+      <text x="216" y="105" class="mono" style="fill:#fffdf9">strike 100,00 &nbsp;·&nbsp; 2 contratos</text>
+
+      <text x="186" y="192" text-anchor="end" class="lbl">Compra 1×</text>
+      <text x="186" y="210" text-anchor="end" class="mono">PUT ATM · 1/27</text>
+      <rect x="200" y="176" width="680" height="40" rx="4" fill="#1e5f5b"/>
+      <text x="216" y="201" class="mono" style="fill:#fffdf9">strike 100,00 &nbsp;·&nbsp; proteção até 15/01</text>
+
+      <text x="1032" y="96" text-anchor="end" class="lbl pos">+4,70</text>
+      <text x="1032" y="114" text-anchor="end" class="mono">2 × 2,35</text>
+      <text x="1032" y="192" text-anchor="end" class="lbl neg">−3,59</text>
+      <text x="1032" y="210" text-anchor="end" class="mono">1 × 3,59</text>
+
+      <line x1="200" y1="244" x2="1010" y2="244" stroke="#ddd9cf" stroke-width="1"/>
+      <text x="186" y="234" text-anchor="end" class="anot">crédito líquido</text>
+      <text x="1032" y="234" text-anchor="end" class="lbl pos" style="font-size:15px">+1,11 /ação</text>
+
+      <text x="480" y="52" class="anot" fill="#bf4520">vencem as duas vendidas aqui</text>
+      <text x="616" y="158" class="anot">28 dias de proteção remanescente</text>
+
+      <line x1="200" y1="272" x2="1010" y2="272" stroke="#ddd9cf" stroke-width="1"/>
+      <text x="200" y="292" text-anchor="middle" class="ax">01/12/26</text>
+      <text x="466" y="292" text-anchor="middle" class="ax">18/12/26</text>
+      <text x="880" y="292" text-anchor="middle" class="ax">15/01/27</text>
+    </svg>
+    </div>
+    <div class="legend">
+      <span><i style="border-top-color:#bf4520"></i>perna curta vendida · 2 contratos</span>
+      <span><i style="border-top-color:#1e5f5b"></i>perna longa comprada · 1 contrato</span>
+      <span>Risco líquido: −2 +1 = <b style="color:#bf4520">1 put vendida</b></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>02 · Payoff — resultado por ação</h2>
+    <p class="h2sub">Ganho travado em +1,11; perda cresce 1:1 abaixo de 100.</p>
+    <div class="svgwrap">
+    <svg viewBox="0 0 1080 510" width="1080" height="510" role="img" aria-labelledby="pay-t pay-d">
+      <title id="pay-t">Curva de payoff do ratio diagonal de puts</title>
+      <desc id="pay-d">Resultado da posição em função do preço do ativo em 18/12/2026 e em 15/01/2027.</desc>
+      <defs><clipPath id="plot"><rect x="88" y="64" width="944" height="372"/></clipPath></defs>
+
+      <path d="M717.3,118.4 717.3,108.4 L727.8,108.4 L738.3,108.4 L748.8,108.4 L759.3,108.4 L769.8,108.4 L780.3,108.4 L790.8,108.4 L801.2,108.4 L811.7,108.4 L822.2,108.4 L832.7,108.4 L843.2,108.4 L853.7,108.4 L864.2,108.4 L874.7,108.4 L885.2,108.4 L895.6,108.4 L906.1,108.4 L916.6,108.4 L927.1,108.4 L937.6,108.4 L948.1,108.4 L958.6,108.4 L969.1,108.4 L979.6,108.4 L990.0,108.4 L1000.5,108.4 L1011.0,108.4 L1021.5,108.4 L1032.0,108.4 L1032.0,118.4 Z" fill="rgba(47,107,79,.07)"/>
+      <path d="M88.0,118.4 88.0,380.6 L98.5,376.0 L109.0,371.5 L119.5,366.9 L130.0,362.4 L140.4,357.9 L150.9,353.3 L161.4,348.8 L171.9,344.3 L182.4,339.7 L192.9,335.2 L203.4,330.7 L213.9,326.1 L224.4,321.6 L234.8,317.0 L245.3,312.5 L255.8,308.0 L266.3,303.4 L276.8,298.9 L287.3,294.4 L297.8,289.8 L308.3,285.3 L318.8,280.7 L329.2,276.2 L339.7,271.7 L350.2,267.1 L360.7,262.6 L371.2,258.1 L381.7,253.5 L392.2,249.0 L402.7,244.5 L413.2,239.9 L423.6,235.4 L434.1,230.8 L444.6,226.3 L455.1,221.8 L465.6,217.2 L476.1,212.7 L486.6,208.2 L497.1,203.6 L507.6,199.1 L518.0,194.6 L528.5,190.0 L539.0,185.5 L549.5,180.9 L560.0,176.4 L570.5,171.9 L581.0,167.3 L591.5,162.8 L602.0,158.3 L612.4,153.7 L622.9,149.2 L633.4,144.7 L643.9,140.1 L654.4,135.6 L664.9,131.0 L675.4,126.5 L685.9,122.0 L696.4,117.4 L706.8,112.9 L717.3,108.4 L717.3,118.4 Z" fill="rgba(191,69,32,.07)"/>
+      <line x1="80" y1="390.6" x2="1032" y2="390.6" stroke="#e4e0d7" stroke-width="1" stroke-dasharray="3,5"/><text x="74" y="394.6" text-anchor="end" class="ax">−30</text><line x1="80" y1="299.9" x2="1032" y2="299.9" stroke="#e4e0d7" stroke-width="1" stroke-dasharray="3,5"/><text x="74" y="303.9" text-anchor="end" class="ax">−20</text><line x1="80" y1="209.2" x2="1032" y2="209.2" stroke="#e4e0d7" stroke-width="1" stroke-dasharray="3,5"/><text x="74" y="213.2" text-anchor="end" class="ax">−10</text><line x1="80" y1="118.4" x2="1032" y2="118.4" stroke="#e4e0d7" stroke-width="1" stroke-dasharray=""/><text x="74" y="122.4" text-anchor="end" class="ax">0</text><line x1="80" y1="73.1" x2="1032" y2="73.1" stroke="#e4e0d7" stroke-width="1" stroke-dasharray="3,5"/><text x="74" y="77.1" text-anchor="end" class="ax">+5</text>
+      <text x="88.0" y="458" text-anchor="middle" class="ax">70</text><text x="297.8" y="458" text-anchor="middle" class="ax">80</text><text x="507.6" y="458" text-anchor="middle" class="ax">90</text><text x="717.3" y="458" text-anchor="middle" class="ax">100</text><text x="927.1" y="458" text-anchor="middle" class="ax">110</text>
+
+      <line x1="717.3" y1="64" x2="717.3" y2="436" stroke="#c9c4b8" stroke-width="1"/>
+      <line x1="694.0" y1="64" x2="694.0" y2="436" stroke="#2f6b4f" stroke-width="1" stroke-dasharray="3,4" opacity=".75"/>
+      <line x1="660.3" y1="64" x2="660.3" y2="436" stroke="#9aa09b" stroke-width="1" stroke-dasharray="2,5"/>
+
+      <g clip-path="url(#plot)">
+        <path d="M88.0,652.7 L98.5,643.7 L109.0,634.6 L119.5,625.5 L130.0,616.5 L140.4,607.4 L150.9,598.3 L161.4,589.2 L171.9,580.2 L182.4,571.1 L192.9,562.0 L203.4,552.9 L213.9,543.9 L224.4,534.8 L234.8,525.7 L245.3,516.7 L255.8,507.6 L266.3,498.5 L276.8,489.4 L287.3,480.4 L297.8,471.3 L308.3,462.2 L318.8,453.1 L329.2,444.1 L339.7,435.0 L350.2,425.9 L360.7,416.8 L371.2,407.8 L381.7,398.7 L392.2,389.6 L402.7,380.6 L413.2,371.5 L423.6,362.4 L434.1,353.3 L444.6,344.3 L455.1,335.2 L465.6,326.1 L476.1,317.0 L486.6,308.0 L497.1,298.9 L507.6,289.8 L518.0,280.7 L528.5,271.7 L539.0,262.6 L549.5,253.5 L560.0,244.5 L570.5,235.4 L581.0,226.3 L591.5,217.2 L602.0,208.2 L612.4,199.1 L622.9,190.0 L633.4,180.9 L643.9,171.9 L654.4,162.8 L664.9,153.7 L675.4,144.7 L685.9,135.6 L696.4,126.5 L706.8,117.4 L717.3,108.4 L727.8,108.4 L738.3,108.4 L748.8,108.4 L759.3,108.4 L769.8,108.4 L780.3,108.4 L790.8,108.4 L801.2,108.4 L811.7,108.4 L822.2,108.4 L832.7,108.4 L843.2,108.4 L853.7,108.4 L864.2,108.4 L874.7,108.4 L885.2,108.4 L895.6,108.4 L906.1,108.4 L916.6,108.4 L927.1,108.4 L937.6,108.4 L948.1,108.4 L958.6,108.4 L969.1,108.4 L979.6,108.4 L990.0,108.4 L1000.5,108.4 L1011.0,108.4 L1021.5,108.4 L1032.0,108.4" fill="none" stroke="#9aa09b" stroke-width="1.7" stroke-dasharray="6,5"/>
+        <path d="M88.0,387.5 L98.5,382.9 L109.0,378.4 L119.5,373.9 L130.0,369.3 L140.4,364.8 L150.9,360.3 L161.4,355.7 L171.9,351.2 L182.4,346.7 L192.9,342.1 L203.4,337.6 L213.9,333.0 L224.4,328.5 L234.8,324.0 L245.3,319.4 L255.8,314.9 L266.3,310.3 L276.8,305.8 L287.3,301.2 L297.8,296.7 L308.3,292.1 L318.8,287.5 L329.2,282.9 L339.7,278.4 L350.2,273.8 L360.7,269.2 L371.2,264.5 L381.7,259.9 L392.2,255.2 L402.7,250.6 L413.2,245.8 L423.6,241.1 L434.1,236.4 L444.6,231.6 L455.1,226.7 L465.6,221.8 L476.1,216.9 L486.6,211.9 L497.1,206.9 L507.6,201.8 L518.0,196.7 L528.5,191.5 L539.0,186.2 L549.5,180.8 L560.0,175.3 L570.5,169.8 L581.0,164.2 L591.5,158.5 L602.0,152.7 L612.4,146.7 L622.9,140.7 L633.4,134.6 L643.9,128.4 L654.4,122.1 L664.9,115.6 L675.4,109.1 L685.9,102.4 L696.4,95.6 L706.8,88.7 L717.3,81.7 L727.8,83.7 L738.3,85.6 L748.8,87.3 L759.3,89.0 L769.8,90.6 L780.3,92.0 L790.8,93.4 L801.2,94.7 L811.7,95.9 L822.2,97.0 L832.7,98.0 L843.2,99.0 L853.7,99.8 L864.2,100.7 L874.7,101.4 L885.2,102.1 L895.6,102.7 L906.1,103.3 L916.6,103.8 L927.1,104.3 L937.6,104.7 L948.1,105.1 L958.6,105.5 L969.1,105.8 L979.6,106.1 L990.0,106.3 L1000.5,106.6 L1011.0,106.8 L1021.5,107.0 L1032.0,107.1" fill="none" stroke="#bf4520" stroke-width="3"/>
+        <path d="M88.0,380.6 L98.5,376.0 L109.0,371.5 L119.5,366.9 L130.0,362.4 L140.4,357.9 L150.9,353.3 L161.4,348.8 L171.9,344.3 L182.4,339.7 L192.9,335.2 L203.4,330.7 L213.9,326.1 L224.4,321.6 L234.8,317.0 L245.3,312.5 L255.8,308.0 L266.3,303.4 L276.8,298.9 L287.3,294.4 L297.8,289.8 L308.3,285.3 L318.8,280.7 L329.2,276.2 L339.7,271.7 L350.2,267.1 L360.7,262.6 L371.2,258.1 L381.7,253.5 L392.2,249.0 L402.7,244.5 L413.2,239.9 L423.6,235.4 L434.1,230.8 L444.6,226.3 L455.1,221.8 L465.6,217.2 L476.1,212.7 L486.6,208.2 L497.1,203.6 L507.6,199.1 L518.0,194.6 L528.5,190.0 L539.0,185.5 L549.5,180.9 L560.0,176.4 L570.5,171.9 L581.0,167.3 L591.5,162.8 L602.0,158.3 L612.4,153.7 L622.9,149.2 L633.4,144.7 L643.9,140.1 L654.4,135.6 L664.9,131.0 L675.4,126.5 L685.9,122.0 L696.4,117.4 L706.8,112.9 L717.3,108.4 L727.8,108.4 L738.3,108.4 L748.8,108.4 L759.3,108.4 L769.8,108.4 L780.3,108.4 L790.8,108.4 L801.2,108.4 L811.7,108.4 L822.2,108.4 L832.7,108.4 L843.2,108.4 L853.7,108.4 L864.2,108.4 L874.7,108.4 L885.2,108.4 L895.6,108.4 L906.1,108.4 L916.6,108.4 L927.1,108.4 L937.6,108.4 L948.1,108.4 L958.6,108.4 L969.1,108.4 L979.6,108.4 L990.0,108.4 L1000.5,108.4 L1011.0,108.4 L1021.5,108.4 L1032.0,108.4" fill="none" stroke="#1b201d" stroke-width="2.6"/>
+      </g>
+
+      <text x="707.3" y="46" text-anchor="end" class="ax">strike 100</text>
+      <text x="684.0" y="62" text-anchor="end" class="ax" fill="#2f6b4f">BE 98,89 (15/01)</text>
+      <text x="650.3" y="78" text-anchor="end" class="ax">BE 97,28 (18/12)</text>
+
+      <text x="96" y="104" class="anot">abaixo de 100 a perda é 1:1 —</text>
+      <text x="96" y="124" class="anot">2 puts vendidas, sem piso</text>
+      <path d="M300,116 H507.6 V191.1" fill="none" stroke="#c9c4b8" stroke-width="1"/>
+      <circle cx="507.6" cy="199.1" r="3" fill="#bf4520"/>
+
+      <text x="381.7" y="386.7" text-anchor="middle" class="ax" fill="#9aa09b">sem a longa</text>
+
+      <text x="88" y="484" class="ax">preço do ativo no vencimento</text>
+      <text x="34" y="380" class="ax" transform="rotate(-90 34,380)">resultado / ação</text>
+    </svg>
+    </div>
+    <div class="legend">
+      <span><i style="border-top-color:#1b201d"></i>15/01/27 — resultado final</span>
+      <span><i style="border-top-color:#bf4520"></i>18/12/26 — marcação a mercado (a longa ainda vale)</span>
+      <span><i style="border-top-color:#9aa09b;border-top-style:dashed"></i>referência: as mesmas 2 puts vendidas, sem a comprada</span>
+    </div>
+  </section>
+
+  <div class="cards">
+    <div class="card">
+      <h3>O que a estrutura é</h3>
+      <p><b>Ratio diagonal de puts</b>: quantidades diferentes + prazos diferentes no mesmo strike. Não é um spread vertical nem um calendário puro.</p>
+      <p>Se o ativo ficar em 100 até 18/12, as duas vendidas viram pó e o crédito é integral. A comprada de janeiro continua no book — é seguro, não é alvo de lucro.</p>
+      <p>Se o ativo cair antes, você perde 2× na curta e ganha 1× na longa: o resultado acompanha o preço quase ponto a ponto. O pico da curva coral (+4,04 em 100) é só marcação — parte é o valor que ainda vive na put de janeiro.</p>
+    </div>
+    <div class="card">
+      <h3>Os números que importam</h3>
+      <div class="kv"><span>Crédito recebido</span><span class="pos">+1,11</span></div>
+      <div class="kv"><span>Ganho máximo</span><span class="pos">+1,11</span></div>
+      <div class="kv"><span>Breakeven 18/12</span><span>97,28</span></div>
+      <div class="kv"><span>Breakeven 15/01</span><span>98,89</span></div>
+      <div class="kv"><span>A 90 em 18/12</span><span class="neg">−9,19</span></div>
+      <div class="kv"><span>A 90 sem a longa</span><span class="neg">−18,89</span></div>
+      <div class="kv"><span>A 90 em 15/01</span><span class="neg">−8,89</span></div>
+    </div>
+    <div class="card">
+      <h3>Gregos hoje &amp; armadilhas</h3>
+      <div class="kv"><span>Delta</span><span class="pos">+0,48</span></div>
+      <div class="kv"><span>Gamma</span><span class="neg">−0,085</span></div>
+      <div class="kv"><span>Theta</span><span class="pos">+0,09 / dia</span></div>
+      <div class="kv"><span>Vega</span><span>−0,03 / pt</span></div>
+      <p style="margin-top:12px">Theta positivo, mas pequeno: a longa também decai. <b>2 puts vendidas exigem garantia</b> — e a comprada não evita a atribuição de 200 ações em 18/12, só compensa o P&amp;L.</p>
+    </div>
+  </div>
+
+  <p class="foot"><b>Premissas do exemplo:</b> ativo e strike 100,00 · volatilidade 30% a.a. · juros 10% a.a. · Black-Scholes europeu ·
+  vencimentos na 3ª sexta (B3): 18/12/2026 e 15/01/2027 · multiplicador 100 (R$ 111 por contrato).
+  <b>Payoff ilustrativo; não é recomendação.</b> Na B3, opção vendida não tem isenção de IR e o resultado é tributado no encerramento.</p>
+</div>
+</body>
+</html>
